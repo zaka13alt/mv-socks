@@ -1,0 +1,8 @@
+[Unit]
+Description=Rotate Mullvad exit relay (netns mv) to avoid single-IP flagging
+After=mv-tunnel.service mv-socks.service
+Requires=mv-tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mv-rotate.sh

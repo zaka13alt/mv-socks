@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodic Mullvad exit rotation (keeps any one exit IP from being burned)
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+AccuracySec=15s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

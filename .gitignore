@@ -1,0 +1,16 @@
+# Secrets / per-host config — NEVER commit
+wg*.conf
+wg*.conf.*
+mv.conf
+mv.conf.*
+*.key
+*.pem
+*.private
+secrets/
+
+# Your real relay pool (ship only the .example)
+mv-relays.txt
+
+# Keep systemd drop-in .conf files (not secrets)
+!systemd/**/
+!systemd/**/*.conf

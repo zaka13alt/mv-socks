@@ -1,0 +1,13 @@
+[Unit]
+Description=Mullvad kernel-WireGuard netns (mv)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/mv-up.sh
+ExecStop=/usr/local/sbin/mv-down.sh
+
+[Install]
+WantedBy=multi-user.target

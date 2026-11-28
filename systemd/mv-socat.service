@@ -1,0 +1,13 @@
+[Unit]
+Description=Bridge 127.0.0.1:35344 -> Mullvad netns SOCKS (10.200.0.2:1080) via socat
+Requires=mv-socks.service
+After=mv-socks.service
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:35344,bind=127.0.0.1,fork,reuseaddr,nodelay TCP:10.200.0.2:1080,nodelay
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

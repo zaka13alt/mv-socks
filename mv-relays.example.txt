@@ -1,0 +1,15 @@
+# Mullvad WireGuard relay pool for mv-rotate.sh (base-tunnel exit rotation).
+# Format, TAB-separated, one relay per line:
+#     <relay-wireguard-pubkey>	<endpoint-ip:port>	<relay-hostname>
+#
+# These pubkeys/endpoints are PUBLIC Mullvad data. Generate the full, current
+# pool for whatever regions you want from Mullvad's public relay API, e.g.:
+#
+#     curl -s https://api.mullvad.net/www/relays/all/ \
+#       | jq -r '.[] | select(.type=="wireguard" and (.hostname|startswith("us-")))
+#                 | [.pubkey, (.ipv4_addr_in + ":51820"), .hostname] | @tsv' \
+#       > mv-relays.txt
+#
+# Save the real pool as mv-relays.txt (gitignored). Two example lines below:
+nvyBkaEXHwyPBAm8spGB0TFzf2W5wPAl8EEuJ0t+bzs=	45.134.140.130:51820	us-atl-wg-001
+ECeGYeh8CfPJO3v56ucCDdl+PlKcj2bBszUGkT+hVWQ=	45.134.140.143:51820	us-atl-wg-002

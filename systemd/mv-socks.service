@@ -1,0 +1,13 @@
+[Unit]
+Description=Node SOCKS5 inside Mullvad netns (mv)
+Requires=mv-tunnel.service
+After=mv-tunnel.service
+
+[Service]
+ExecStart=/usr/sbin/ip netns exec mv /usr/bin/node /usr/local/sbin/mv-proxy.js socks 10.200.0.2 1080
+Restart=always
+RestartSec=2
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target
